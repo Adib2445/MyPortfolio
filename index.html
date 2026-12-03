@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaif Hasan Adib // Robotics & Embedded Systems Engineer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: JetBrains Mono & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp technical icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#050507',
+                        terminal: '#0a0b0e',
+                        panel: '#0f1117',
+                        borderline: '#1e222d',
+                        cybergreen: '#00ff66',
+                        cybercyan: '#00e5ff',
+                        cyberamber: '#ffb800',
+                        cyberred: '#ff3366',
+                        mutedtext: '#8b949e',
+                    },
+                    animation: {
+                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'blink': 'blink 1s step-end infinite',
+                    },
+                    keyframes: {
+                        blink: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-obsidian text-gray-100 font-sans antialiased selection:bg-cybergreen selection:text-obsidian overflow-x-hidden">
+
+    <!-- Subtle Cyber Grid Background -->
+    <div class="fixed inset-0 z-0 pointer-events-none opacity-20" 
+         style="background-image: linear-gradient(to right, #1e222d 1px, transparent 1px), linear-gradient(to bottom, #1e222d 1px, transparent 1px); background-size: 48px 48px;">
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-obsidian/85 backdrop-blur-md border-b border-borderline">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand / Callsign -->
+            <a href="#top" class="flex items-center space-x-2.5 group">
+                <span class="w-2.5 h-2.5 rounded-full bg-cybergreen shadow-[0_0_10px_#00ff66] group-hover:scale-125 transition-transform"></span>
+                <span class="font-mono font-bold text-sm sm:text-base tracking-wider text-white">
+                    KAIF<span class="text-cybergreen">_</span>ADIB<span class="text-mutedtext hidden sm:inline">.sys</span>
+                </span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-8 font-mono text-xs uppercase tracking-widest">
+                <a href="#projects" class="text-mutedtext hover:text-cybergreen transition-colors">01. Projects</a>
+                <a href="#stack" class="text-mutedtext hover:text-cybercyan transition-colors">02. Hardware_Stack</a>
+                <a href="#achievements" class="text-mutedtext hover:text-cyberamber transition-colors">03. Logs & Honors</a>
+                <a href="#cli" class="px-3.5 py-2 rounded border border-cybergreen/50 text-cybergreen hover:bg-cybergreen hover:text-obsidian transition-all font-semibold">
+                    &gt;_ TERMINAL
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded border border-borderline text-gray-300 hover:text-cybergreen hover:border-cybergreen transition-colors">
+                <i class="fa-solid fa-bars-staggered text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-terminal border-b border-borderline px-4 pt-3 pb-5 space-y-2 font-mono text-sm">
+            <a href="#projects" class="block py-2.5 px-3 rounded hover:bg-panel text-gray-300 hover:text-cybergreen">01. // PROJECTS</a>
+            <a href="#stack" class="block py-2.5 px-3 rounded hover:bg-panel text-gray-300 hover:text-cybercyan">02. // HARDWARE_STACK</a>
+            <a href="#achievements" class="block py-2.5 px-3 rounded hover:bg-panel text-gray-300 hover:text-cyberamber">03. // LOGS & HONORS</a>
+            <a href="#cli" class="block py-2.5 px-3 rounded bg-cybergreen/10 border border-cybergreen/40 text-cybergreen font-semibold">04. &gt;_ INTERACTIVE_CLI</a>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24 space-y-28">
+
+        <!-- ========================================================= -->
+        <!-- 1. HERO SECTION (TERMINAL-INSPIRED)                       -->
+        <!-- ========================================================= -->
+        <section class="pt-4 sm:pt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left Column: Identity & Typing Intro -->
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-panel border border-borderline font-mono text-xs text-cybergreen">
+                    <span class="w-2 h-2 rounded-full bg-cybergreen animate-ping"></span>
+                    <span>SYS.ONLINE // DHAKA, BANGLADESH</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+                    Kaif Hasan <span class="text-transparent bg-clip-text bg-gradient-to-r from-cybergreen to-cybercyan">Adib</span>
+                </h1>
+
+                <!-- Dynamic Typing Terminal Line -->
+                <div class="bg-terminal border border-borderline rounded-lg p-4 font-mono text-sm sm:text-base shadow-lg">
+                    <div class="flex items-center space-x-2 text-mutedtext text-xs mb-2 pb-2 border-b border-borderline/70">
+                        <span class="w-2.5 h-2.5 rounded-full bg-cyberred/80"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-cyberamber/80"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-cybergreen/80"></span>
+                        <span class="ml-2">kaif@embedded-node:~</span>
+                    </div>
+                    <div class="flex flex-wrap items-center">
+                        <span class="text-cybergreen mr-2 font-bold">$ whoami --role:</span>
+                        <span id="typing-text" class="text-white font-semibold"></span>
+                        <span class="inline-block w-2.5 h-5 bg-cybergreen ml-1 animate-blink"></span>
+                    </div>
+                </div>
+
+                <p class="text-mutedtext text-base sm:text-lg leading-relaxed max-w-2xl">
+                    Architecting autonomous robotics, custom PCBs, and real-time computer vision pipelines—while building interactive 3D worlds and developer tools. Bridging bare-metal microcontrollers with high-level software.
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <a href="#projects" class="px-6 py-3.5 rounded-lg bg-cybergreen text-obsidian font-mono font-bold text-sm hover:bg-emerald-400 transition-all shadow-[0_0_20px_rgba(0,255,102,0.25)] flex items-center space-x-2">
+                        <span>EXPLORE_BUILDS</span>
+                        <i class="fa-solid fa-arrow-down-right"></i>
+                    </a>
+                    <a href="#cli" class="px-6 py-3.5 rounded-lg bg-panel border border-borderline hover:border-cybercyan text-white font-mono text-sm transition-all flex items-center space-x-2">
+                        <i class="fa-solid fa-terminal text-cybercyan"></i>
+                        <span>LAUNCH_SHELL</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Column: Live Telemetry / Hardware Diagnostics Card -->
+            <div class="lg:col-span-5">
+                <div class="bg-terminal border border-borderline rounded-xl p-5 sm:p-6 font-mono text-xs shadow-2xl relative overflow-hidden">
+                    <div class="flex justify-between items-center border-b border-borderline pb-3 mb-4">
+                        <span class="text-cybercyan font-bold tracking-wider"><i class="fa-solid fa-microchip mr-2"></i>NODE_DIAGNOSTICS</span>
+                        <span class="px-2 py-0.5 rounded bg-cybergreen/10 text-cybergreen border border-cybergreen/30">ACTIVE</span>
+                    </div>
+                    
+                    <div class="space-y-3 text-gray-300">
+                        <div class="flex justify-between">
+                            <span class="text-mutedtext">PRIMARY_MCU:</span>
+                            <span class="text-white">ESP32-S3 / ARM Cortex</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-mutedtext">VISION_ENGINE:</span>
+                            <span class="text-white">OpenCV + Python Flask</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-mutedtext">ECAD / MCAD:</span>
+                            <span class="text-white">EasyEDA Pro / Onshape</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-mutedtext">GAME_RUNTIME:</span>
+                            <span class="text-white">Unity3D / C# / WebGL</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-mutedtext">AFFILIATIONS:</span>
+                            <span class="text-cyberamber">Hack Club / 13th Hussars</span>
+                        </div>
+                    </div>
+
+                    <!-- Simulated Oscilloscope / Signal Bars -->
+                    <div class="mt-6 pt-4 border-t border-borderline">
+                        <div class="flex justify-between text-[11px] text-mutedtext mb-2">
+                            <span>PWM_SERVO_BUS</span>
+                            <span id="clock-display" class="text-cybergreen">00:00:00 UTC+6</span>
+                        </div>
+                        <div class="grid grid-cols-12 gap-1.5 h-10 items-end">
+                            <div class="bg-cybergreen/40 h-4 rounded-sm animate-pulse"></div>
+                            <div class="bg-cybergreen/70 h-8 rounded-sm"></div>
+                            <div class="bg-cybergreen h-10 rounded-sm"></div>
+                            <div class="bg-cybercyan/60 h-6 rounded-sm animate-pulse"></div>
+                            <div class="bg-cybergreen/50 h-3 rounded-sm"></div>
+                            <div class="bg-cybergreen/90 h-9 rounded-sm"></div>
+                            <div class="bg-cybercyan h-7 rounded-sm"></div>
+                            <div class="bg-cybergreen/40 h-5 rounded-sm animate-pulse"></div>
+                            <div class="bg-cybergreen/80 h-10 rounded-sm"></div>
+                            <div class="bg-cybercyan/50 h-4 rounded-sm"></div>
+                            <div class="bg-cybergreen/70 h-8 rounded-sm"></div>
+                            <div class="bg-cybergreen h-6 rounded-sm animate-pulse"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. INTERACTIVE PROJECTS SHOWCASE                          -->
+        <!-- ========================================================= -->
+        <section id="projects" class="space-y-8 scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-borderline pb-5">
+                <div>
+                    <p class="font-mono text-xs text-cybergreen uppercase tracking-widest mb-1">// 01. DEPLOYED_SYSTEMS</p>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Engineering & Interactive Builds</h2>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="flex flex-wrap gap-2 font-mono text-xs" id="project-filters">
+                    <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-lg bg-cybergreen text-obsidian font-bold transition-all">ALL [4]</button>
+                    <button data-filter="robotics" class="filter-btn px-3.5 py-2 rounded-lg bg-panel border border-borderline text-mutedtext hover:text-white transition-all">ROBOTICS & IOT</button>
+                    <button data-filter="gamedev" class="filter-btn px-3.5 py-2 rounded-lg bg-panel border border-borderline text-mutedtext hover:text-white transition-all">UNITY3D & WEBGL</button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-grid">
+                
+                <!-- Project 1: TheHelping Robot -->
+                <article data-category="robotics" class="project-card group bg-panel border border-borderline hover:border-cybergreen/70 rounded-xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-xs px-2.5 py-1 rounded bg-cybergreen/10 text-cybergreen border border-cybergreen/30">
+                                <i class="fa-solid fa-robot mr-1.5"></i>ROBOTICS // CV
+                            </span>
+                            <span class="font-mono text-xs text-mutedtext">BUILD_01</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-cybergreen transition-colors mb-2">
+                            TheHelping Robot
+                        </h3>
+                        <p class="text-mutedtext text-sm leading-relaxed mb-5">
+                            An autonomous desktop assistant powered by ESP32 microcontrollers, real-time OpenCV face-tracking kinematics, and a Flask web scheduler for task automation, reminders, and interactive telemetry.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+                            <span class="px-2.5 py-1 rounded bg-terminal border border-borderline text-gray-300">ESP32</span>
+                            <span class="px-2.5 py-1 rounded bg-terminal border border-borderline text-gray-300">OpenCV</span>
+                            <span class="px-2.5 py-1 rounded bg-terminal border border-borderline text-gray-300">Python Flask</span>
+                            <span class="px-2.5 py-1 rounded bg-terminal border border-borderline text-gray-300">Servo Kinematics</span>
+                        </div>
+                        <button onclick="openProjectModal('helping-robot')" class="w-full py-2.5 px-4 rounded-lg bg-terminal border border-borderline group-hover:border-cybergreen text-xs font-mono text-white group-hover:text-cybergreen transition-colors flex items-center justify-between">
+                            <span>INSPECT_ARCHITECTURE.log</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 2: Flood Detection System -->
+                <article data-category="robotics" class="project-card group bg-panel border border-borderline hover:border-cybercyan/70 rounded-xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-xs px-2.5 py-1 rounded bg-cybercyan/10 text-cybercyan border border-cybercyan/30">
+                                <i class="fa-solid fa-water mr-1.5"></i>IOT // WICE FINALIST
+                            </span>
+                            <span class="font-mono text-xs text-cyberamber font-semibold">★ WICE BD FINALIST</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-cybercyan transition-colors mb-2">
+                            Flood Detection & Early Warning System
+                        </h3>
+                        <p class="text-mutedtext text-sm leading-relaxed mb-5">
+                            A resilient embedded telemetry network engineered to monitor water-level velocity, ultrasonic depth shifts, and rainfall thresholds—delivering low-latency community flood alerts. Recognized as a WICE Bangladesh Finalist.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+                            <span class="px-2.5 py-1 rounded bg-terminal border border-borderline text-gray-300">Embedded C++</span>
+                            <span class="px-2.5 py-1 rounded bg-terminal border border-borderline text-gray-300">Ultrasonic Array</span>
+                            <span class="px-2.5 py-1 rounded bg-terminal border border-borderline text-gray-300">Telemetry</span>
+                            <span class="px-2.5 py-1 rounded bg-terminal border border-borderline text-gray-300">Custom PCB</span>
+                        </div>
+                        <button onclick="openProjectModal('flood-detection')" class="w-full py-2.5 px-4 rounded-lg bg-terminal border border-borderline group-hover:border-cybercyan text-xs font-mono text-white group-hover:text-cybercyan transition-colors flex items-center justify-between">
+                            <span>INSPECT_ARCHITECTURE.log</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 3: NASA Space Apps: Abandoned but not Forgotten -->
+                <article data-category="gamedev" class="project-card group bg-panel border border-borderline hover:border-cyberamber/70 rounded-xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-xs px-2.5 py-1 rounded bg-cyberamber/10 text-cyberamber border border-cyberamber/30">
+                                <i class="fa-solid fa-shuttle-space mr-1.5"></i>3D ISOMETRIC // WEBGL
+                            </span>
+                            <span class="font-mono text-xs text-mutedtext">NASA SPACE APPS</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-cyberamber transition-colors mb-2">
+                            Abandoned but not Forgotten
+                        </h3>
+                        <p class="text-mutedtext text-sm leading-relaxed mb-5">
+                            Built for the NASA Space Apps Challenge: an atmospheric 3D isometric Unity WebGL exploration game highlighting orbital debris, legacy spacecraft preservation, and interactive environmental storytelling.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+                            <span class="px-2.5 py-1 rounded bg-terminal border border-borderline text-gray-300">Unity3D</span>
+                            <span class="px-2.5 py-1 rounded bg-terminal border border-borderline text-gray-300">WebGL</span>
+                            <span class="px-2.5 py-1 rounded bg-terminal border border-borderline text-gray-300">Blender 3D</span>
+                            <span class="px-2.5 py-1 rounded bg-terminal border border-borderline text-gray-300">C# Shaders</span>
+                        </div>
+                        <button onclick="openProjectModal('nasa-space-apps')" class="w-full py-2.5 px-4 rounded-lg bg-terminal border border-borderline group-hover:border-cyberamber text-xs font-mono text-white group-hover:text-cyberamber transition-colors flex items-center justify-between">
+                            <span>INSPECT_ARCHITECTURE.log</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 4: Shell-Shocked -->
+                <article data-category="gamedev" class="project-card group bg-panel border border-borderline hover:border-cyberred/70 rounded-xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-xs px-2.5 py-1 rounded bg-cyberred/10 text-cyberred border border-cyberred/30">
+                                <i class="fa-solid fa-keyboard mr-1.5"></i>DEV TYPING GAME
+                            </span>
+                            <span class="font-mono text-xs text-mutedtext">UNITY // C#</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-cyberred transition-colors mb-2">
+                            Shell-Shocked
+                        </h3>
+                        <p class="text-mutedtext text-sm leading-relaxed mb-5">
+                            A high-velocity developer typing combat game built in Unity where players defend server nodes against incoming cyber threats by executing real syntax snippets, terminal commands, and WPM combos under pressure.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+                            <span class="px-2.5 py-1 rounded bg-terminal border border-borderline text-gray-300">Unity Engine</span>
+                            <span class="px-2.5 py-1 rounded bg-terminal border border-borderline text-gray-300">C#</span>
+                            <span class="px-2.5 py-1 rounded bg-terminal border border-borderline text-gray-300">Input Parser</span>
+                            <span class="px-2.5 py-1 rounded bg-terminal border border-borderline text-gray-300">Procedural Waves</span>
+                        </div>
+                        <button onclick="openProjectModal('shell-shocked')" class="w-full py-2.5 px-4 rounded-lg bg-terminal border border-borderline group-hover:border-cyberred text-xs font-mono text-white group-hover:text-cyberred transition-colors flex items-center justify-between">
+                            <span>INSPECT_ARCHITECTURE.log</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. TECH STACK & HARDWARE MATRIX                           -->
+        <!-- ========================================================= -->
+        <section id="stack" class="space-y-8 scroll-mt-24">
+            <div class="border-b border-borderline pb-5">
+                <p class="font-mono text-xs text-cybercyan uppercase tracking-widest mb-1">// 02. HARDWARE_&_SOFTWARE_MATRIX</p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Tech Stack & Engineering Toolchain</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Matrix Item 1: Embedded & Microcontrollers -->
+                <div class="bg-terminal border border-borderline rounded-xl p-5 hover:border-cybergreen/60 transition-colors">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-cybergreen/10 border border-cybergreen/30 flex items-center justify-center text-cybergreen">
+                            <i class="fa-solid fa-microchip text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-base">Embedded Silicon</h3>
+                            <p class="font-mono text-[11px] text-mutedtext">FIRMWARE & RTOS</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2.5 font-mono text-xs text-gray-300">
+                        <li class="flex items-center justify-between bg-panel px-3 py-2 rounded border border-borderline/60">
+                            <span>ESP32 / ESP32-S3</span>
+                            <span class="text-cybergreen">EXPERT</span>
+                        </li>
+                        <li class="flex items-center justify-between bg-panel px-3 py-2 rounded border border-borderline/60">
+                            <span>Arduino Ecosystem</span>
+                            <span class="text-cybergreen">EXPERT</span>
+                        </li>
+                        <li class="flex items-center justify-between bg-panel px-3 py-2 rounded border border-borderline/60">
+                            <span>Embedded C / C++ / MicroPython</span>
+                            <span class="text-cybercyan">CORE</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Matrix Item 2: ECAD & PCB Design -->
+                <div class="bg-terminal border border-borderline rounded-xl p-5 hover:border-cybercyan/60 transition-colors">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-cybercyan/10 border border-cybercyan/30 flex items-center justify-center text-cybercyan">
+                            <i class="fa-solid fa-diagram-project text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-base">ECAD & PCB Layout</h3>
+                            <p class="font-mono text-[11px] text-mutedtext">SCHEMATICS & ROUTING</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2.5 font-mono text-xs text-gray-300">
+                        <li class="flex items-center justify-between bg-panel px-3 py-2 rounded border border-borderline/60">
+                            <span>EasyEDA Pro</span>
+                            <span class="text-cybercyan">PRIMARY</span>
+                        </li>
+                        <li class="flex items-center justify-between bg-panel px-3 py-2 rounded border border-borderline/60">
+                            <span>Multi-layer PCB Routing</span>
+                            <span class="text-cybergreen">PRODUCTION</span>
+                        </li>
+                        <li class="flex items-center justify-between bg-panel px-3 py-2 rounded border border-borderline/60">
+                            <span>SMD Soldering & Bring-up</span>
+                            <span class="text-cybergreen">HARDWARE</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Matrix Item 3: 3D CAD & Mechanical Modeling -->
+                <div class="bg-terminal border border-borderline rounded-xl p-5 hover:border-cyberamber/60 transition-colors">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-cyberamber/10 border border-cyberamber/30 flex items-center justify-center text-cyberamber">
+                            <i class="fa-solid fa-cubes text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-base">MCAD & 3D Art</h3>
+                            <p class="font-mono text-[11px] text-mutedtext">CHASSIS & ASSETS</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2.5 font-mono text-xs text-gray-300">
+                        <li class="flex items-center justify-between bg-panel px-3 py-2 rounded border border-borderline/60">
+                            <span>Onshape & FreeCAD</span>
+                            <span class="text-cyberamber">PARAMETRIC</span>
+                        </li>
+                        <li class="flex items-center justify-between bg-panel px-3 py-2 rounded border border-borderline/60">
+                            <span>Blender 3D</span>
+                            <span class="text-cyberamber">MESH / RENDER</span>
+                        </li>
+                        <li class="flex items-center justify-between bg-panel px-3 py-2 rounded border border-borderline/60">
+                            <span>Rapid Prototyping / 3D Print</span>
+                            <span class="text-cybergreen">DFM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Matrix Item 4: Game Engines & Interactive -->
+                <div class="bg-terminal border border-borderline rounded-xl p-5 hover:border-cyberred/60 transition-colors">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-cyberred/10 border border-cyberred/30 flex items-center justify-center text-cyberred">
+                            <i class="fa-solid fa-gamepad text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-base">Game Development</h3>
+                            <p class="font-mono text-[11px] text-mutedtext">REAL-TIME SIMULATION</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2.5 font-mono text-xs text-gray-300">
+                        <li class="flex items-center justify-between bg-panel px-3 py-2 rounded border border-borderline/60">
+                            <span>Unity3D Engine</span>
+                            <span class="text-cyberred">C# / WEBGL</span>
+                        </li>
+                        <li class="flex items-center justify-between bg-panel px-3 py-2 rounded border border-borderline/60">
+                            <span>Isometric 3D & Physics</span>
+                            <span class="text-cybercyan">ACTIVE</span>
+                        </li>
+                        <li class="flex items-center justify-between bg-panel px-3 py-2 rounded border border-borderline/60">
+                            <span>Game Jam Rapid Shipping</span>
+                            <span class="text-cybergreen">VERIFIED</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Matrix Item 5: Vision & Backend Systems -->
+                <div class="bg-terminal border border-borderline rounded-xl p-5 hover:border-cybergreen/60 transition-colors sm:col-span-2 lg:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-cybergreen/10 border border-cybergreen/30 flex items-center justify-center text-cybergreen">
+                            <i class="fa-solid fa-eye text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-base">Computer Vision, Web APIs & Linux Tooling</h3>
+                            <p class="font-mono text-[11px] text-mutedtext">EDGE-TO-CLOUD INTEGRATION</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs text-gray-300">
+                        <div class="bg-panel p-3 rounded border border-borderline/60">
+                            <span class="text-cybergreen block mb-1 font-bold">OpenCV / Python</span>
+                            <span class="text-mutedtext text-[11px]">Real-time facial tracking & frame processing</span>
+                        </div>
+                        <div class="bg-panel p-3 rounded border border-borderline/60">
+                            <span class="text-cybercyan block mb-1 font-bold">Flask & REST APIs</span>
+                            <span class="text-mutedtext text-[11px]">Web dashboards & hardware task schedulers</span>
+                        </div>
+                        <div class="bg-panel p-3 rounded border border-borderline/60">
+                            <span class="text-cyberamber block mb-1 font-bold">Git / Bash / Linux</span>
+                            <span class="text-mutedtext text-[11px]">CLI automation & version control workflows</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. ACHIEVEMENTS & COMMUNITY TIMELINE                      -->
+        <!-- ========================================================= -->
+        <section id="achievements" class="space-y-8 scroll-mt-24">
+            <div class="border-b border-borderline pb-5">
+                <p class="font-mono text-xs text-cyberamber uppercase tracking-widest mb-1">// 03. COMMUNITY_&_COMPETITION_LOGS</p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Leadership, Scouting & Honors</h2>
+            </div>
+
+            <div class="relative border-l-2 border-borderline ml-3 sm:ml-6 space-y-8 pl-6 sm:pl-8 py-2">
+                
+                <!-- Timeline Item 1: Hack Club / Daedalus Dhaka -->
+                <div class="relative group">
+                    <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-obsidian border-2 border-cybergreen group-hover:bg-cybergreen transition-colors shadow-[0_0_10px_#00ff66]"></span>
+                    <div class="bg-panel border border-borderline group-hover:border-cybergreen/50 rounded-xl p-5 transition-all">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-lg font-bold text-white">Hack Club / Daedalus Dhaka</h3>
+                            <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-cybergreen/10 text-cybergreen border border-cybergreen/30">MAKER COMMUNITY</span>
+                        </div>
+                        <p class="text-mutedtext text-sm leading-relaxed">
+                            Active builder and organizer within the Hack Club & Daedalus Dhaka ecosystem—collaborating with teenage hackers, shipping open-source hardware/software projects, and fostering local maker culture.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2: WICE Bangladesh Finalist -->
+                <div class="relative group">
+                    <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-obsidian border-2 border-cybercyan group-hover:bg-cybercyan transition-colors"></span>
+                    <div class="bg-panel border border-borderline group-hover:border-cybercyan/50 rounded-xl p-5 transition-all">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-lg font-bold text-white">WICE Bangladesh — National Finalist</h3>
+                            <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-cybercyan/10 text-cybercyan border border-cybercyan/30">INNOVATION & HARDWARE</span>
+                        </div>
+                        <p class="text-mutedtext text-sm leading-relaxed">
+                            Selected as a finalist at the World Invention Competition and Exhibition (WICE) Bangladesh for designing and prototyping an embedded early-warning Flood Detection System tailored for disaster resilience.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3: 13th Hussars Open Rover Scout Group -->
+                <div class="relative group">
+                    <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-obsidian border-2 border-cyberamber group-hover:bg-cyberamber transition-colors"></span>
+                    <div class="bg-panel border border-borderline group-hover:border-cyberamber/50 rounded-xl p-5 transition-all">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-lg font-bold text-white">13th Hussars Open Rover Scout Group</h3>
+                            <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-cyberamber/10 text-cyberamber border border-cyberamber/30">ROVER SCOUTING</span>
+                        </div>
+                        <p class="text-mutedtext text-sm leading-relaxed">
+                            Dedicated member of the renowned 13th Hussars Open Rover Scout Group—developing field leadership, crisis response discipline, community service, and teamwork under pressure.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4: FIRSO & 8th Josephite Math Mania -->
+                <div class="relative group">
+                    <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-obsidian border-2 border-cyberred group-hover:bg-cyberred transition-colors"></span>
+                    <div class="bg-panel border border-borderline group-hover:border-cyberred/50 rounded-xl p-5 transition-all">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-lg font-bold text-white">FIRSO & 8th Josephite Math Mania</h3>
+                            <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-cyberred/10 text-cyberred border border-cyberred/30">STEM & OLYMPIAD</span>
+                        </div>
+                        <p class="text-mutedtext text-sm leading-relaxed">
+                            Engaged in competitive mathematics, robotics, and scientific problem-solving across FIRSO and the 8th Josephite Math Mania—sharpening analytical foundations for algorithms and control systems.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 5. INTERACTIVE TERMINAL COMMAND PROMPT (CLI)              -->
+        <!-- ========================================================= -->
+        <section id="cli" class="space-y-6 scroll-mt-24">
+            <div class="border-b border-borderline pb-5">
+                <p class="font-mono text-xs text-cybergreen uppercase tracking-widest mb-1">// 04. INTERACTIVE_SHELL</p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Command-Line Interface & Contact</h2>
+            </div>
+
+            <div class="bg-terminal border border-borderline rounded-xl overflow-hidden shadow-2xl font-mono text-xs sm:text-sm">
+                <!-- Terminal Window Header -->
+                <div class="bg-panel px-4 py-3 border-b border-borderline flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-3 h-3 rounded-full bg-cyberred"></span>
+                        <span class="w-3 h-3 rounded-full bg-cyberamber"></span>
+                        <span class="w-3 h-3 rounded-full bg-cybergreen"></span>
+                        <span class="ml-3 text-mutedtext text-xs">guest@kaif-adib-portfolio: ~ (bash)</span>
+                    </div>
+                    <button onclick="runCommand('clear')" class="text-xs text-mutedtext hover:text-white transition-colors">
+                        [CLEAR]
+                    </button>
+                </div>
+
+                <!-- Quick-Tap Command Chips (Great for Mobile & Desktop) -->
+                <div class="bg-obsidian/60 px-4 py-2.5 border-b border-borderline flex flex-wrap items-center gap-2">
+                    <span class="text-[11px] text-mutedtext mr-1">QUICK_EXEC:</span>
+                    <button onclick="executePreset('help')" class="px-2.5 py-1 rounded bg-panel hover:bg-cybergreen/20 border border-borderline hover:border-cybergreen text-cybergreen text-xs transition-all">help</button>
+                    <button onclick="executePreset('about')" class="px-2.5 py-1 rounded bg-panel hover:bg-cybercyan/20 border border-borderline hover:border-cybercyan text-cybercyan text-xs transition-all">about</button>
+                    <button onclick="executePreset('projects')" class="px-2.5 py-1 rounded bg-panel hover:bg-cybergreen/20 border border-borderline hover:border-cybergreen text-cybergreen text-xs transition-all">projects</button>
+                    <button onclick="executePreset('skills')" class="px-2.5 py-1 rounded bg-panel hover:bg-cyberamber/20 border border-borderline hover:border-cyberamber text-cyberamber text-xs transition-all">skills</button>
+                    <button onclick="executePreset('achievements')" class="px-2.5 py-1 rounded bg-panel hover:bg-cybercyan/20 border border-borderline hover:border-cybercyan text-cybercyan text-xs transition-all">achievements</button>
+                    <button onclick="executePreset('contact')" class="px-2.5 py-1 rounded bg-panel hover:bg-cyberred/20 border border-borderline hover:border-cyberred text-cyberred text-xs transition-all">contact</button>
+                </div>
+
+                <!-- Terminal Output History -->
+                <div id="terminal-output" class="p-4 sm:p-6 h-80 overflow-y-auto space-y-3 text-gray-300 leading-relaxed">
+                    <div class="text-cybergreen">Welcome to KaifOS v2.6.0-embedded (tty1)</div>
+                    <div class="text-mutedtext">Type <span class="text-white font-bold">'help'</span> or tap a command chip above to inspect projects, hardware stack, or initiate contact.</div>
+                </div>
+
+                <!-- Terminal Input Prompt -->
+                <form id="terminal-form" class="bg-panel/80 px-4 py-3.5 border-t border-borderline flex items-center">
+                    <span class="text-cybergreen font-bold mr-2 shrink-0">guest@kaif:~$</span>
+                    <input 
+                        type="text" 
+                        id="terminal-input" 
+                        autocomplete="off" 
+                        spellcheck="false"
+                        placeholder="Type 'help', 'projects', 'skills', 'contact'..." 
+                        class="w-full bg-transparent text-white focus:outline-none placeholder-gray-600 font-mono text-xs sm:text-sm"
+                    >
+                    <button type="submit" class="ml-2 px-3 py-1 rounded bg-cybergreen/15 text-cybergreen border border-cybergreen/40 hover:bg-cybergreen hover:text-obsidian text-xs font-bold transition-colors">
+                        RUN
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-borderline bg-terminal/90 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-mutedtext">
+            <div>
+                <span class="text-cybergreen">●</span> SYSTEM STATUS: NOMINAL // © <span id="year"></span> KAIF HASAN ADIB
+            </div>
+            <div class="flex items-center space-x-5">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-cybergreen transition-colors"><i class="fa-brands fa-github mr-1"></i>GITHUB</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-cybercyan transition-colors"><i class="fa-brands fa-linkedin mr-1"></i>LINKEDIN</a>
+                <button onclick="copyEmail()" class="hover:text-cyberamber transition-colors"><i class="fa-solid fa-envelope mr-1"></i>COPY_EMAIL</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- PROJECT ARCHITECTURE MODAL                                -->
+    <!-- ========================================================= -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-terminal border border-borderline rounded-xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative animate-fade-in">
+            <div class="flex items-center justify-between border-b border-borderline pb-4 mb-5">
+                <div class="flex items-center space-x-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cybergreen"></span>
+                    <h3 id="modal-title" class="font-mono font-bold text-lg text-white">PROJECT_TITLE</h3>
+                </div>
+                <button onclick="closeProjectModal()" class="p-2 text-mutedtext hover:text-white rounded-lg border border-transparent hover:border-borderline">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="space-y-4 text-sm text-gray-300 leading-relaxed">
+                <!-- Populated dynamically via JS -->
+            </div>
+            <div class="mt-6 pt-4 border-t border-borderline flex justify-end">
+                <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-lg bg-panel border border-borderline hover:border-cybergreen text-white font-mono text-xs">
+                    CLOSE_INSPECTOR
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert() used) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-panel border border-cybergreen text-cybergreen font-mono text-xs px-4 py-3 rounded-lg shadow-xl">
+        <i class="fa-solid fa-check-circle mr-2"></i><span id="toast-msg">Copied to clipboard</span>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- APPLICATION LOGIC & INTERACTIVITY                         -->
+    <!-- ========================================================= -->
+    <script>
+        // Set Current Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Navigation Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Live Clock (Dhaka UTC+6)
+        function updateClock() {
+            const now = new Date();
+            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+            const dhakaTime = new Date(utc + (3600000 * 6));
+            document.getElementById('clock-display').textContent = dhakaTime.toTimeString().split(' ')[0] + ' UTC+6';
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // =========================================================
+        // 1. HERO TYPING ANIMATION
+        // =========================================================
+        const roles = [
+            "Robotics Engineer",
+            "Embedded Hardware Developer",
+            "Game Developer (Unity3D)",
+            "CAD / PCB Designer"
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingEl = document.getElementById('typing-text');
+
+        function typeLoop() {
+            const currentRole = roles[roleIndex];
+            if (isDeleting) {
+                typingEl.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingEl.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 40 : 80;
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                speed = 1800; // Pause at full word
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 350;
+            }
+
+            setTimeout(typeLoop, speed);
+        }
+        typeLoop();
+
+        // =========================================================
+        // 2. PROJECT FILTERING & MODAL INSPECTOR
+        // =========================================================
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button styles
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-cybergreen', 'text-obsidian', 'font-bold');
+                    b.classList.add('bg-panel', 'border', 'border-borderline', 'text-mutedtext');
+                });
+                btn.classList.remove('bg-panel', 'border', 'border-borderline', 'text-mutedtext');
+                btn.classList.add('bg-cybergreen', 'text-obsidian', 'font-bold');
+
+                const filter = btn.getAttribute('data-filter');
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        const projectDetails = {
+            'helping-robot': {
+                title: 'TheHelping Robot // System Architecture',
+                tag: 'ESP32 + OpenCV + Flask',
+                overview: 'Designed to act as an intelligent physical desk companion capable of tracking user presence and executing scheduled routines.',
+                specs: [
+                    'Vision Pipeline: Python + OpenCV Haar/DNN face detection streaming pan/tilt coordinates over Wi-Fi/Serial.',
+                    'Actuation & MCU: ESP32 driving dual-axis servo gimbals and OLED facial expressions with low-latency interrupts.',
+                    'Web Scheduler: Lightweight Python Flask backend allowing users to queue reminders, timers, and voice/display prompts.'
+                ]
+            },
+            'flood-detection': {
+                title: 'Flood Detection System // WICE Bangladesh Finalist',
+                tag: 'Embedded Telemetry & Early Warning',
+                overview: 'Engineered for rapid hydrological monitoring in flood-prone regions, earning national finalist recognition at WICE Bangladesh.',
+                specs: [
+                    'Sensor Fusion: Ultrasonic water-level transducers paired with rate-of-rise threshold algorithms to prevent false positives.',
+                    'Hardware Reliability: Custom EasyEDA Pro PCB layout featuring power regulation and weather-resistant sensor terminals.',
+                    'Alert Dispatch: Multi-tier local acoustic/visual beacons combined with remote telemetry reporting.'
+                ]
+            },
+            'nasa-space-apps': {
+                title: 'Abandoned but not Forgotten // NASA Space Apps',
+                tag: 'Unity3D Isometric WebGL Simulation',
+                overview: 'An interactive 3D isometric experience created during the NASA Space Apps Challenge exploring orbital heritage and defunct satellites.',
+                specs: [
+                    '3D Pipeline: Custom low-poly spacecraft and orbital station assets modeled in Blender and imported into Unity3D.',
+                    'Isometric Camera & Lighting: Orthographic/low-FOV perspective rig with baked ambient occlusion and atmospheric rim shaders.',
+                    'WebGL Optimization: Compressed textures and batched draw calls for smooth browser-based playability.'
+                ]
+            },
+            'shell-shocked': {
+                title: 'Shell-Shocked // Unity Developer Typing Game',
+                tag: 'C# Real-Time Input & Wave Engine',
+                overview: 'A fast-paced cyber-defense typing game built specifically for programmers and terminal enthusiasts.',
+                specs: [
+                    'Real-Time Lexical Matcher: Custom C# string-matching engine supporting multiple simultaneous target locks and syntax highlighting.',
+                    'Dynamic Difficulty: Escalating enemy packet waves that adapt to player Words-Per-Minute (WPM) and accuracy streaks.',
+                    'Juice & Feedback: Screen shake, mechanical keystroke audio synthesis, and terminal glitch particle effects.'
+                ]
+            }
+        };
+
+        function openProjectModal(id) {
+            const data = projectDetails[id];
+            if (!data) return;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-body').innerHTML = `
+                <div class="inline-block font-mono text-xs px-2.5 py-1 rounded bg-cybergreen/10 text-cybergreen border border-cybergreen/30 mb-2">${data.tag}</div>
+                <p class="text-white font-medium">${data.overview}</p>
+                <div class="bg-panel border border-borderline rounded-lg p-4 space-y-2 font-mono text-xs">
+                    <div class="text-cybercyan font-bold mb-1">// TECHNICAL_SPECIFICATIONS:</div>
+                    ${data.specs.map(s => `<div class="flex items-start space-x-2"><span class="text-cybergreen">&gt;</span><span>${s}</span></div>`).join('')}
+                </div>
+            `;
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // =========================================================
+        // 3. INTERACTIVE TERMINAL COMMAND PROMPT
+        // =========================================================
+        const terminalForm = document.getElementById('terminal-form');
+        const terminalInput = document.getElementById('terminal-input');
+        const terminalOutput = document.getElementById('terminal-output');
+
+        const commands = {
+            help: () => `
+                <div class="text-cybercyan font-bold">AVAILABLE COMMANDS:</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 pl-2 text-xs">
+                    <div><span class="text-cybergreen">about</span>        - Who is Kaif Hasan Adib?</div>
+                    <div><span class="text-cybergreen">projects</span>     - List featured hardware & Unity builds</div>
+                    <div><span class="text-cybergreen">skills</span>       - Dump MCU, CAD, PCB & software matrix</div>
+                    <div><span class="text-cybergreen">achievements</span> - View WICE, Scouting & Hack Club logs</div>
+                    <div><span class="text-cybergreen">contact</span>      - Display communication channels</div>
+                    <div><span class="text-cybergreen">clear</span>        - Clear terminal buffer</div>
+                </div>
+            `,
+            about: () => `
+                <div><span class="text-cybergreen font-bold">NAME:</span> Kaif Hasan Adib</div>
+                <div><span class="text-cybergreen font-bold">ROLES:</span> Robotics Engineer | Embedded Hardware Dev | Unity Game Dev | CAD/PCB Designer</div>
+                <div class="text-mutedtext mt-1">Passionate about building cyber-physical systems from schematic capture in EasyEDA Pro and chassis modeling in Onshape to firmware on ESP32-S3 and interactive 3D simulations in Unity.</div>
+            `,
+            projects: () => `
+                <div class="text-cyberamber font-bold">DEPLOYED PROJECTS [4]:</div>
+                <div class="pl-2 space-y-1">
+                    <div>[01] <span class="text-white font-bold">TheHelping Robot</span> — ESP32, OpenCV face-tracking, Flask web scheduler</div>
+                    <div>[02] <span class="text-white font-bold">Flood Detection System</span> — Embedded early-warning telemetry (WICE Bangladesh Finalist)</div>
+                    <div>[03] <span class="text-white font-bold">Abandoned but not Forgotten</span> — 3D isometric Unity WebGL game (NASA Space Apps)</div>
+                    <div>[04] <span class="text-white font-bold">Shell-Shocked</span> — High-speed Unity developer typing game</div>
+                </div>
+            `,
+            skills: () => `
+                <div class="text-cybercyan font-bold">HARDWARE & SOFTWARE MATRIX:</div>
+                <div class="pl-2 space-y-1">
+                    <div><span class="text-cybergreen">MCU / Embedded:</span> ESP32, ESP32-S3, Arduino, Embedded C/C++, MicroPython</div>
+                    <div><span class="text-cybergreen">ECAD / PCB:</span>     EasyEDA Pro, Schematic Capture, Multi-layer Routing</div>
+                    <div><span class="text-cybergreen">MCAD / 3D:</span>      Onshape, FreeCAD, Blender</div>
+                    <div><span class="text-cybergreen">Game / Web:</span>     Unity3D (C# / WebGL), OpenCV, Python Flask</div>
+                </div>
+            `,
+            achievements: () => `
+                <div class="text-cyberamber font-bold">COMMUNITY & HONORS LOG:</div>
+                <div class="pl-2 space-y-1">
+                    <div>• <span class="text-white">WICE Bangladesh Finalist</span> (Flood Detection System)</div>
+                    <div>• <span class="text-white">Hack Club / Daedalus Dhaka</span> (Builder & Maker Community)</div>
+                    <div>• <span class="text-white">13th Hussars Open Rover Scout Group</span> (Rover Scout)</div>
+                    <div>• <span class="text-white">FIRSO & 8th Josephite Math Mania</span> (STEM & Mathematics)</div>
+                </div>
+            `,
+            contact: () => `
+                <div class="text-cybergreen font-bold">ESTABLISH UPLINK:</div>
+                <div class="pl-2 space-y-1">
+                    <div><span class="text-mutedtext">EMAIL:</span>    <span class="text-white">kaif.adib.dev@example.com</span> <button onclick="copyEmail()" class="ml-2 px-2 py-0.5 bg-cybergreen/20 text-cybergreen rounded text-[11px] hover:bg-cybergreen hover:text-obsidian">COPY</button></div>
+                    <div><span class="text-mutedtext">GITHUB:</span>   <a href="https://github.com" target="_blank" class="text-cybercyan underline">github.com/kaifhasanadib</a></div>
+                    <div><span class="text-mutedtext">LOCATION:</span> Dhaka, Bangladesh (UTC+6)</div>
+                </div>
+            `
+        };
+
+        function appendOutput(htmlContent) {
+            const div = document.createElement('div');
+            div.className = 'border-l-2 border-borderline pl-3 py-0.5';
+            div.innerHTML = htmlContent;
+            terminalOutput.appendChild(div);
+            terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        }
+
+        function runCommand(rawCmd) {
+            const cmd = rawCmd.trim().toLowerCase();
+            if (!cmd) return;
+
+            // Echo user command
+            const echo = document.createElement('div');
+            echo.innerHTML = `<span class="text-cybergreen font-bold">guest@kaif:~$</span> <span class="text-white">${escapeHtml(rawCmd)}</span>`;
+            terminalOutput.appendChild(echo);
+
+            if (cmd === 'clear') {
+                terminalOutput.innerHTML = '<div class="text-mutedtext">Terminal buffer cleared. Type <span class="text-white font-bold">\'help\'</span> for commands.</div>';
+                return;
+            }
+
+            if (commands[cmd]) {
+                appendOutput(commands[cmd]());
+            } else {
+                appendOutput(`<span class="text-cyberred">bash: ${escapeHtml(cmd)}: command not found.</span> Type <span class="text-cybergreen">'help'</span> for available commands.`);
+            }
+        }
+
+        function executePreset(cmd) {
+            terminalInput.value = '';
+            runCommand(cmd);
+        }
+
+        terminalForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = terminalInput.value;
+            terminalInput.value = '';
+            runCommand(val);
+        });
+
+        // Utility: Escape HTML to prevent injection in CLI
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[m]);
+        }
+
+        // Utility: Copy Email using execCommand fallback
+        function copyEmail() {
+            const tempInput = document.createElement('input');
+            tempInput.value = 'kaif.adib.dev@example.com';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = 'Email copied: kaif.adib.dev@example.com';
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+    </script>
+</body>
+</html>
